@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="./index.js"></script>
+    <!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Баскетбол Статистикасы</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-basketball-ball"></i> Баскетбол Статистикасы</h1>
+            <p>Команданың ойын статистикасын басқару жүйесі</p>
+        </header>
+
+        <div class="main-content">
+            <div class="game-info">
+                <div class="team-score">
+                    <div class="team" id="teamA">
+                        <h2>Алматы Тайгерс</h2>
+                        <div class="score" id="scoreA">0</div>
+                        <div class="score-controls">
+                            <button class="btn-score" onclick="updateScore('A', 1)">+1</button>
+                            <button class="btn-score" onclick="updateScore('A', 2)">+2</button>
+                            <button class="btn-score" onclick="updateScore('A', 3)">+3</button>
+                        </div>
+                    </div>
+                    <div class="vs">
+                        <div>VS</div>
+                        <div class="quarter-info">
+                            <h3>Период: <span id="quarter">1</span></h3>
+                            <div class="time-remaining">
+                                <i class="fas fa-clock"></i> <span id="game-clock">10:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team" id="teamB">
+                        <h2>Астана Волфс</h2>
+                        <div class="score" id="scoreB">0</div>
+                        <div class="score-controls">
+                            <button class="btn-score" onclick="updateScore('B', 1)">+1</button>
+                            <button class="btn-score" onclick="updateScore('B', 2)">+2</button>
+                            <button class="btn-score" onclick="updateScore('B', 3)">+3</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button class="btn btn-primary" onclick="startGame()">
+                        <i class="fas fa-play"></i> Ойынды бастау
+                    </button>
+                    <button class="btn btn-secondary" onclick="pauseGame()">
+                        <i class="fas fa-pause"></i> Тоқтату
+                    </button>
+                    <button class="btn btn-warning" onclick="nextQuarter()">
+                        <i class="fas fa-forward"></i> Келесі период
+                    </button>
+                    <button class="btn btn-danger" onclick="resetGame()">
+                        <i class="fas fa-redo"></i> Ойынды қайта бастау
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="player-stats">
+                    <h3><i class="fas fa-users"></i> Ойыншылар статистикасы</h3>
+                    <div class="player-controls">
+                        <select id="playerSelect">
+                            <option value="player1">Аслан Жұмабаев (#7)</option>
+                            <option value="player2">Мәди Бектанов (#11)</option>
+                            <option value="player3">Данияр Сағитов (#23)</option>
+                            <option value="player4">Ерлан Қасымов (#9)</option>
+                            <option value="player5">Нұрлан Омаров (#15)</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addPlayer()">
+                            <i class="fas fa-plus"></i> Ойыншы қосу
+                        </button>
+                    </div>
+                    
+                    <div class="stats-controls">
+                        <button class="btn-stat" onclick="updateStat('points', 1)">
+                            <i class="fas fa-basketball-ball"></i> Ұпай +1
+                        </button>
+                        <button class="btn-stat" onclick="updateStat('assists', 1)">
+                            <i class="fas fa-handshake"></i> Ассист +1
+                        </button>
+                        <button class="btn-stat" onclick="updateStat('rebounds', 1)">
+                            <i class="fas fa-arrow-up"></i> Ребаунд +1
+                        </button>
+                        <button class="btn-stat" onclick="updateStat('steals', 1)">
+                            <i class="fas fa-hand-paper"></i> Ұрлық +1
+                        </button>
+                        <button class="btn-stat" onclick="updateStat('blocks', 1)">
+                            <i class="fas fa-ban"></i> Блок-шот +1
+                        </button>
+                    </div>
+
+                    <div class="stats-display">
+                        <h4 id="selectedPlayerName">Аслан Жұмабаев (#7)</h4>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Ұпай:</span>
+                                <span class="stat-value" id="statPoints">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ассист:</span>
+                                <span class="stat-value" id="statAssists">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ребаунд:</span>
+                                <span class="stat-value" id="statRebounds">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ұрлық:</span>
+                                <span class="stat-value" id="statSteals">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Блок-шот:</span>
+                                <span class="stat-value" id="statBlocks">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Минут:</span>
+                                <span class="stat-value" id="statMinutes">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-log">
+                    <h3><i class="fas fa-clipboard-list"></i> Ойын журналы</h3>
+                    <div class="log-container" id="gameLog">
+                        <div class="log-entry">Ойын басталғанға дейін...</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="clearLog()">
+                        <i class="fas fa-trash"></i> Журналды тазалау
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Баскетбол Статистикасы | Барлық құқықтар қорғалған</p>
+            <div class="footer-info">
+                <p><i class="fas fa-stopwatch"></i> Ойын уақыты: <span id="totalGameTime">00:00</span></p>
+                <p><i class="fas fa-chart-line"></i> Жалпы ұпай: <span id="totalScore">0</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
